@@ -90,10 +90,11 @@ class callToActionTVResourceGetListProcessor extends modObjectGetListProcessor
     }
 
     /**
-     * @param \xPDO\Om\xPDOQuery $query
-     * @return \xPDO\Om\xPDOQuery
+     * @param xPDOQuery $query
+     * @return xPDOQuery
      */
-    public function prepareQueryBeforeCount(\xPDO\Om\xPDOQuery $query)
+    // MODX 2 class name (as in Call to Action TV 1.0.8); \xPDO\Om\xPDOQuery only exists in MODX 3 and is a fatal on PHP 8
+    public function prepareQueryBeforeCount(xPDOQuery $query)
     {
         if ($this->tvObject) {
             /* Check if only resources related to the current resource context should be retrieved. */
